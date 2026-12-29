@@ -2,21 +2,21 @@
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>Panel Las Moras</title>
 <style>
-:root{color-scheme:light;--mora:#4b0f3a;--sol:#ff7a2f;--ink:#2b0a22}
+:root{color-scheme:light;--mora:#1d3329;--sol:#cdb27a;--ink:#1b2420}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#e6f6f7;color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding-bottom:130px}
+body{margin:0;background:#f0f1ed;color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding-bottom:130px}
 header{background:var(--mora);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#fff}
 h1{font-size:21px;margin:0}h2{font-size:22px;margin:0 0 6px}p{margin:0 0 14px}
 main{max-width:860px;margin:auto;padding:16px;display:grid;gap:16px}
-section{background:#fff;border-radius:20px;padding:20px}
+section{background:#fff;border-radius:6px;padding:20px}
 label{display:block;font-weight:600;margin-bottom:14px}
-input:not([type=file]){display:block;width:100%;min-height:50px;font:17px system-ui;padding:8px 12px;border:2px solid var(--mora);border-radius:12px;margin-top:6px;background:#fff;color:var(--ink)}
-button,.add{min-height:48px;border:2px solid var(--mora);border-radius:12px;background:#fff;color:var(--ink);font:600 16px system-ui;padding:8px 14px;cursor:pointer}
+input:not([type=file]){display:block;width:100%;min-height:50px;font:17px system-ui;padding:8px 12px;border:2px solid var(--mora);border-radius:4px;margin-top:6px;background:#fff;color:var(--ink)}
+button,.add{min-height:48px;border:1px solid var(--mora);border-radius:4px;background:#fff;color:var(--ink);font:600 16px system-ui;padding:8px 14px;cursor:pointer}
 .p,.add{background:var(--sol);border-color:var(--sol)}.add{display:flex;align-items:center;justify-content:center;margin:0 0 16px;font-size:18px;min-height:60px}
-.add:focus-within,:focus-visible{outline:3px solid #0d93ae;outline-offset:2px}.add input{position:absolute;opacity:0;width:1px;height:1px}
+.add:focus-within,:focus-visible{outline:3px solid #8a6d3b;outline-offset:2px}.add input{position:absolute;opacity:0;width:1px;height:1px}
 button:disabled{opacity:.5}
 #fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
-.f{border:2px solid #d8c7d3;border-radius:16px;overflow:hidden}.f.on{border-color:var(--sol)}.f img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#d8c7d3}
+.f{border:2px solid #d9dbd3;border-radius:4px;overflow:hidden}.f.on{border-color:var(--sol)}.f img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#d9dbd3}
 .f div{padding:10px;display:flex;flex-wrap:wrap;gap:8px}.f input:not([type=file]){flex:1 0 100%;margin:0;border-width:1px}.f button{flex:1 1 auto;padding:6px 10px}.del{color:#a5122b;border-color:#a5122b}
 #dias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px;align-items:end}
 #barra{position:fixed;inset:auto 0 0;background:var(--mora);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}#barra .p{min-width:200px}
