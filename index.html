@@ -88,6 +88,18 @@ nav{background:#fff;color:var(--ink);border-bottom:1px solid #dededa}nav a:not(.
 #hero .card{background:#fff;color:var(--ink)}
 #quincho{background:var(--agua2);color:var(--ink)}#reservar,#contacto{background:#fff}#ubicacion{background:var(--agua2)}
 
+/* Arena y azul; la foto de portada va libre y el texto debajo */
+:root{--mora:#234a5e;--mora2:#cfc5b2;--agua:#234a5e;--agua2:#e6dece;--sol:#234a5e;--ink:#26333a}
+body,nav,#datos,#fotos,#pileta,#reservar,#contacto{background:#f1ebdf}nav{border-color:#d8cebb}#datos{border-color:#d8cebb}
+.btn,nav a.btn,dialog button{color:#fff}.btn:hover{background:#2f6078}.verde,.verde:hover{color:#06280f}
+form{background:#f8f4eb;border-color:#d8cebb}input{background:#fdfbf6}
+footer{background:#234a5e}footer .btn,footer .btn:hover{background:#f1ebdf;color:#26333a}
+#hero,#hero:not(#_){display:block;min-height:0;background:#e6dece}
+#hero>img,#hero>svg{position:static;display:block;width:100%;height:clamp(240px,64svh,680px);object-fit:cover;object-position:50% 68%}
+#hero .card{max-width:none!important;margin:0;background:#e6dece;padding:clamp(24px,3vw,40px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px 40px;align-items:center}
+#hero .card p{margin:0}#hero h1{font-size:clamp(34px,3.8vw,52px)}#hero .btn{justify-self:start}
+@media(max-width:900px){#hero .card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#hero>img,#hero>svg{height:clamp(220px,48svh,440px);object-position:50% 78%}}
 </style>
 </head>
 <body>
