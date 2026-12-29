@@ -151,7 +151,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FERIADOS=['01-01','03-24','04-02','05-01','05-25','06-20','07-09','12-08','12-25'];
 const $=i=>document.getElementById(i);
 
-if(PORTADA){const i=new Image();i.src='imagenes/'+PORTADA;i.alt='Quinta Las Moras';$('hero').querySelector('svg').replaceWith(i)}
+if(PORTADA){const i=new Image();if(PORTADA==='pileta.webp'){i.sizes='100vw';i.srcset='portada/pileta-1400.webp 1400w, portada/pileta-2400.webp 2400w'}i.fetchPriority='high';i.src='imagenes/'+PORTADA;i.alt='Quinta Las Moras';$('hero').querySelector('svg').replaceWith(i)}
 $('gal').innerHTML=FOTOS.length?FOTOS.map((f,n)=>`<button data-n="${n}" aria-label="Ampliar: ${esc(f.texto||'foto '+(n+1))}"><img src="imagenes/${esc(f.archivo)}" alt="${esc(f.texto||'Quinta Las Moras')}" loading="lazy"></button>`).join('')
  :['Pileta','Parque','Fogón','Quincho','Jardín'].map(t=>`<button class="ph" disabled>${t}</button>`).join('');
 

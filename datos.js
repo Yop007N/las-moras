@@ -6,102 +6,102 @@ window.DATOS = {
   "ocupadas": [
     "2027-01-31"
   ],
-  "portada": "pileta.jpg",
+  "portada": "pileta.webp",
   "fotos": [
     {
-      "archivo": "pileta.jpg",
+      "archivo": "pileta.webp",
       "texto": "Pileta de 11 x 5 metros"
     },
     {
-      "archivo": "parque-gazebo.jpg",
+      "archivo": "parque-gazebo.webp",
       "texto": "Parque, gazebo y quincho"
     },
     {
-      "archivo": "quincho.jpg",
+      "archivo": "quincho.webp",
       "texto": "Quincho con parrilla y mesas"
     },
     {
-      "archivo": "pileta-solarium.jpg",
+      "archivo": "pileta-solarium.webp",
       "texto": "Pileta y solárium de piedra"
     },
     {
-      "archivo": "hamacas.jpg",
+      "archivo": "hamacas.webp",
       "texto": "Hamacas bajo los árboles"
     },
     {
-      "archivo": "deck.jpg",
+      "archivo": "deck.webp",
       "texto": "Deck con sillones"
     },
     {
-      "archivo": "asador.jpg",
+      "archivo": "asador.webp",
       "texto": "Asador a leña en el parque"
     },
     {
-      "archivo": "parque.jpg",
+      "archivo": "parque.webp",
       "texto": "Parque arbolado"
     },
     {
-      "archivo": "pileta-flores.jpg",
+      "archivo": "pileta-flores.webp",
       "texto": "Agapantos junto a la pileta"
     },
     {
-      "archivo": "quincho-exterior.jpg",
+      "archivo": "quincho-exterior.webp",
       "texto": "Quincho visto desde el jardín"
     },
     {
-      "archivo": "mesa-parque.jpg",
+      "archivo": "mesa-parque.webp",
       "texto": "Mesa al aire libre"
     },
     {
-      "archivo": "casa.jpg",
+      "archivo": "casa.webp",
       "texto": "La casa entre los árboles"
     },
     {
-      "archivo": "pileta-sombrilla.jpg",
+      "archivo": "pileta-sombrilla.webp",
       "texto": "Pileta con sombrilla y bancos"
     },
     {
-      "archivo": "barra.jpg",
+      "archivo": "barra.webp",
       "texto": "Barra al aire libre"
     },
     {
-      "archivo": "fogon.jpg",
+      "archivo": "fogon.webp",
       "texto": "Asador y hamacas"
     },
     {
-      "archivo": "rincon-sillones.jpg",
+      "archivo": "rincon-sillones.webp",
       "texto": "Rincón con sillones"
     },
     {
-      "archivo": "jardin.jpg",
+      "archivo": "jardin.webp",
       "texto": "Jardín con bancos"
     },
     {
-      "archivo": "bancos-arbol.jpg",
+      "archivo": "bancos-arbol.webp",
       "texto": "Bancos a la sombra"
     },
     {
-      "archivo": "deck-jardin.jpg",
+      "archivo": "deck-jardin.webp",
       "texto": "Deck techado entre los árboles"
     },
     {
-      "archivo": "jardin-pileta.jpg",
+      "archivo": "jardin-pileta.webp",
       "texto": "Jardín al borde de la pileta"
     },
     {
-      "archivo": "camino-pileta.jpg",
+      "archivo": "camino-pileta.webp",
       "texto": "Camino a la pileta"
     },
     {
-      "archivo": "parque-abierto.jpg",
+      "archivo": "parque-abierto.webp",
       "texto": "Parque abierto"
     },
     {
-      "archivo": "jardin-deck.jpg",
+      "archivo": "jardin-deck.webp",
       "texto": "Jardín frente al deck"
     },
     {
-      "archivo": "plantas.jpg",
+      "archivo": "plantas.webp",
       "texto": "Vegetación del jardín"
     }
   ],

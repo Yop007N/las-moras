@@ -82,9 +82,9 @@ const abrir=()=>{$('entrar').hidden=true;$('ed').hidden=$('barra').hidden=false;
 $('tel').oninput=()=>{verTel();cambio()};$('lugar').oninput=$('ps').oninput=$('pf').oninput=cambio;
 $('ad').onclick=()=>{const v=$('dia').value;if(v&&!D.ocupadas.includes(v)){D.ocupadas.push(v);D.ocupadas.sort();cambio();dibujar()}};
 $('nuevas').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const mal=[];
- for(const f of fs){$('msg').textContent='Preparando '+f.name;try{const m=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);
+ for(const f of fs){$('msg').textContent='Preparando '+f.name;try{const m=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2400/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);m.close();
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));if(!blob)throw 0;const n='foto-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.jpg';
+  let blob=await new Promise(r=>c.toBlob(r,'image/webp',.84));if(blob?.type!=='image/webp')blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(!blob)throw 0;const n='foto-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+(blob.type==='image/webp'?'.webp':'.jpg');
   nuevas.set(n,{blob,url:URL.createObjectURL(blob)});D.fotos.push({archivo:n,texto:''});D.portada||=n}catch{mal.push(f.name)}}
  dibujar();if(fs.length>mal.length)cambio();if(mal.length)$('msg').textContent='No se pudo leer: '+mal.join(', ')+'. Usá fotos JPG o PNG.'};
 
