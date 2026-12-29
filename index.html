@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quinta Las Moras</title>
+<meta name="description" content="Casa quinta por día en Barrio San Carlos, La Plata. Parque de 1.800 m², pileta de 11 x 5 m y quincho equipado, hasta 10 personas.">
+<meta property="og:image" content="https://yop007n.github.io/las-moras/compartir.jpg">
+<meta property="og:url" content="https://yop007n.github.io/las-moras/">
+<meta property="og:title" content="Quinta Las Moras, La Plata">
+<meta property="og:description" content="Pileta de 11 x 5 m, parque y quincho equipado. Por día, de 10 a 19 hs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:max(5vw,16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--mora:#4b0f3a;--mora2:#6d1c55;--agua:#19b5c9;--agua2:#c9f1f3;--sol:#ff7a2f;--ink:#2b0a22;--pasto:#2f6b34}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(32px,4.2vw,50px)}
+p{margin:0;max-width:62ch}img{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,96px) var(--g)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:99px;background:var(--sol);color:var(--ink);font:700 17px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff9355}:focus-visible{outline:3px solid var(--agua);outline-offset:3px}
+nav{padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;z-index:5;background:var(--mora);color:#fff}
+nav .in{display:flex;align-items:center;gap:26px;padding:10px var(--g);max-width:none}
+nav b{font:400 24px Caprasimo,serif;margin-right:auto}
+nav a:not(.btn){color:#fff;text-decoration:none;padding:10px 0}nav a:not(.btn):hover{text-decoration:underline}
+nav .btn{min-height:44px;padding:8px 20px;font-size:16px}
+#hero{position:relative;min-height:min(86vh,800px);display:flex;align-items:flex-end;overflow:hidden;background:var(--agua)}
+#hero svg,#hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#hero>img{object-position:50% 68%}
+#hero .card{position:relative;background:var(--mora);color:#fff;padding:clamp(26px,4vw,52px);padding-left:var(--g);max-width:720px;border-radius:0 48px 0 0}
+#hero p{margin:16px 0 26px;font-size:19px}
+#datos{background:var(--sol)}#datos .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:28px var(--g);max-width:none}
+#datos b{display:block;font:400 clamp(28px,3.4vw,44px)/1.1 Caprasimo,serif}
+#fotos{background:var(--agua2)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(210px,25vw,330px);gap:14px;margin-top:32px}
+.gal button{grid-column:span 4;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:zoom-in;background:var(--agua);color:#fff;font:400 24px Caprasimo,serif}
+.gal button:nth-child(7n+1){grid-column:span 8}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal button:hover img{transform:scale(1.04)}
+.gal .ph{cursor:default}.gal .ph:nth-child(3n+2){background:var(--pasto)}.gal .ph:nth-child(3n){background:var(--mora2)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dos p{margin-top:18px}
+.pool{aspect-ratio:11/5;border:14px solid #f1dcc3;border-radius:22px;background:linear-gradient(100deg,#7fe0e4,var(--agua) 45%,#0a7f9b);display:grid;place-items:center;color:#fff;font:400 clamp(26px,3.6vw,46px) Caprasimo,serif;box-shadow:0 16px 0 #d9bd9c}
+.cota{display:flex;justify-content:space-between;margin-top:30px;font-weight:600}
+#quincho{background:var(--mora);color:#fff}
+#quincho ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+#quincho li{padding:20px 0;border-top:2px solid var(--mora2);font-size:20px;font-weight:600}
+#reservar{background:var(--agua2)}
+.pre{display:flex;gap:36px;flex-wrap:wrap;margin:28px 0}.pre b{display:block;font:400 clamp(34px,4.4vw,54px)/1.1 Caprasimo,serif}
+.reglas{margin:0;padding-left:20px}.reglas li{margin:6px 0}
+form{background:#fff;border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+label{font-weight:600;display:grid;gap:6px}input{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--mora);border-radius:12px;font:16px Figtree,sans-serif;color:var(--ink);background:#fff}
+output{display:block;font-size:18px;min-height:84px}output b{display:block;font:400 34px/1.2 Caprasimo,serif}
+small{font-size:14px}
+footer{background:var(--ink);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer strong{font:400 34px Caprasimo,serif;display:block}footer a:not(.btn){color:#fff}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh}dialog::backdrop{background:#1c0616f2}
+dialog img{width:100%;height:100%;object-fit:contain}
+dialog button{position:fixed;min-width:52px;min-height:52px;border:0;border-radius:99px;background:var(--sol);color:var(--ink);font:700 22px Figtree;cursor:pointer}
+#x{top:16px;right:16px}#a{left:16px;top:48%}#s{right:16px;top:48%}
+@media(max-width:820px){nav a:not(.btn){display:none}.dos{grid-template-columns:minmax(0,1fr)}#datos .in,#quincho ul{grid-template-columns:repeat(2,minmax(0,1fr))}#hero .card{border-radius:0 36px 0 0;margin-right:16px}.gal button,.gal button:nth-child(7n+1){grid-column:span 6}.gal button:nth-child(5n+1){grid-column:span 12}}
+@media(max-width:820px) and (orientation:portrait){#hero{display:block;min-height:0}#hero svg,#hero>img{position:static;display:block;height:clamp(240px,46svh,460px)}#hero .card{max-width:none;margin:0;border-radius:0}}
+@media(max-height:500px) and (orientation:landscape){#hero{min-height:calc(100svh - 64px)}#hero .card{max-width:56%;padding-block:20px}h1{font-size:34px}#hero p{font-size:16px;margin:10px 0 16px}.gal{grid-auto-rows:46vw}.gal button{grid-column:span 6!important}}
+@media(max-width:380px){body{font-size:16px}h1{font-size:36px}h2{font-size:29px}#datos b{font-size:23px}#datos .in{gap:18px 14px}#quincho li{font-size:17px}.btn{padding-inline:18px}.pre{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* La galería siempre llena la fila, haya la cantidad de fotos que haya */
+.gal{display:flex!important;flex-wrap:wrap}
+.gal button{flex:1 1 30%;height:clamp(230px,26vw,340px)}
+.gal button:nth-child(7n+1){flex-basis:55%}
+@media(max-width:820px){.gal button{flex-basis:40%;height:46vw}.gal button:nth-child(7n+1){flex-basis:100%;height:60vw}}
+#mapa{width:100%;height:clamp(300px,36vw,440px);border:0;border-radius:28px;background:var(--agua2)}
+#contacto{background:var(--pasto);color:#fff}#contacto p{margin:16px 0 28px;font-size:19px}
+.btn.verde{gap:12px;font-size:22px;min-height:64px;padding:14px 32px}.verde,.verde:hover{background:#25d366;color:#06280f}
+#flota{position:fixed;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px #0005}
+#flota svg{width:34px;height:34px}footer{padding-bottom:100px!important}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Las Moras</b><a href="#fotos">Fotos</a><a href="#pileta">Pileta</a><a href="#quincho">Quincho</a><a href="#ubicacion">Ubicación</a><a class="btn" href="#reservar">Reservar</a></div></nav>
+
+<header id="hero">
+<svg viewBox="0 0 1200 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#5cc9e8"/><stop offset="1" stop-color="#e2f7ee"/></linearGradient><linearGradient id="w" x2="1" y2="1"><stop stop-color="#8be8ea"/><stop offset="1" stop-color="#0d93ae"/></linearGradient></defs>
+<path fill="url(#c)" d="M0 0h1200v760H0z"/><circle cx="930" cy="130" r="62" fill="#ffd23f"/>
+<path fill="#8cc79a" d="M0 330q90-120 200-60 90-120 230-30 130-110 260 0 120-90 240-10 130-80 270 40v200H0z"/>
+<path fill="#2f6b34" d="M0 400q70-90 170-40 110-70 210 20 130-60 230 10 120-70 230 0 100-90 210-30 80-40 150 10v150H0z"/>
+<path fill="#6fae4a" d="M0 450h1200v310H0z"/>
+<path fill="#d9bd9c" d="M420 520h700l80 190H330z"/><path fill="url(#w)" d="M452 534h636l66 150H384z"/>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M540 580q30-14 60 0t60 0M780 620q30-14 60 0t60 0M900 566q24-12 48 0t48 0M620 650q30-14 60 0t60 0"/></g>
+<g fill="#4a2a1c"><path d="M1040 460h16v-170h-16zM880 460h12v-60h-12z"/></g><circle cx="1048" cy="250" r="100" fill="#245629"/><circle cx="1015" cy="222" r="62" fill="#3f8541"/>
+<g fill="#4b0f3a"><circle cx="1000" cy="270" r="9"/><circle cx="1040" cy="300" r="9"/><circle cx="1090" cy="250" r="9"/><circle cx="1060" cy="205" r="9"/><circle cx="1015" cy="215" r="9"/><circle cx="1105" cy="295" r="9"/></g>
+<path fill="#ff7a2f" d="M770 440h70l20 50h-74zM690 440h60l8 50h-72z"/>
+</svg>
+<div class="card"><h1>Un día de quinta en La Plata</h1><p>Pileta gigante, parque y quincho equipado para pasarla en familia o con amigos, en Barrio San Carlos.</p><a class="btn" href="#reservar">Ver precio de mi fecha</a></div>
+</header>
+
+<section id="datos" aria-label="Datos principales"><div class="in"><div><b>1.800 m²</b>de parque con vegetación y privacidad</div><div><b>11 x 5 m</b>de pileta</div><div><b>10 personas</b>si son más, consultanos</div><div><b>10 a 19 hs</b>uso por día, sin pernocte</div></div></section>
+
+<section id="fotos" class="band"><div class="in"><h2>Conocé el lugar</h2><div class="gal" id="gal"></div></div></section>
+
+<section id="pileta" class="band"><div class="in dos"><div><h2>Una pileta para nadar de verdad</h2><p>Son 11 metros de largo por 5 de ancho, rodeados de un parque verde y tranquilo.</p><p><strong>Es honda, tiene 2,60 m de profundidad.</strong> Tenelo en cuenta si vienen chicos o alguien que no nada.</p></div><div><div class="pool">2,60 m de hondo</div><div class="cota"><span>11 m de largo</span><span>5 m de ancho</span></div></div></div></section>
+
+<section id="quincho" class="band"><div class="in"><h2>El quincho ya tiene todo para cocinar</h2><ul><li>Parrilla</li><li>Asador</li><li>Horno de barro</li><li>Cocina</li><li>Heladera con freezer</li><li>Mesas y sillas</li><li>Vajilla</li><li>WiFi y baño con ducha</li></ul></div></section>
+
+<section id="reservar" class="band"><div class="in dos"><div><h2>Elegí tu día</h2>
+<div class="pre"><div><b id="ps">$150.000</b>lunes a viernes</div><div><b id="pf">$240.000</b>sábados, domingos y feriados</div></div>
+<ul class="reglas"><li>Se reserva con una seña del 30%.</li><li>De 10:00 a 19:00, sin pernocte.</li><li>No se permiten eventos masivos ni música alta.</li><li>No se aceptan mascotas.</li></ul></div>
+<form id="f"><label for="fecha">¿Qué día querés venir?<input id="fecha" type="date" required></label><label for="gente">¿Cuántos son?<input id="gente" type="number" min="1" max="60" value="8" inputmode="numeric" required></label><output id="o" for="fecha gente">Elegí una fecha y te mostramos el valor y la seña.</output><button class="btn">Consultar por WhatsApp</button><small>La fecha queda reservada recién cuando te la confirmamos por WhatsApp.</small></form></div></section>
+
+<section id="ubicacion" class="band"><div class="in dos"><div><h2>Dónde queda</h2><p id="dir">Barrio San Carlos, La Plata</p><p>Pedinos la dirección exacta por WhatsApp.</p><p><a class="btn" id="ir" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Barrio+San+Carlos+La+Plata">Abrir en Google Maps</a></p></div><iframe id="mapa" title="Mapa de la zona de la quinta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+
+<section id="contacto" class="band"><div class="in"><h2>Hablemos por WhatsApp</h2><p>Preguntanos por fechas, cantidad de personas o lo que necesites saber de la quinta.</p><a class="btn wa verde" href="https://wa.me/5491165716944"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.800-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.200 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg><span id="num2">11 6571-6944</span></a></div></section>
+
+<a id="flota" class="wa verde" href="https://wa.me/5491165716944" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.800-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.200 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<footer class="band"><div class="in"><div><strong>Las Moras</strong>Barrio San Carlos, La Plata<br>WhatsApp <a class="wa" id="num" href="https://wa.me/5491165716944">11 6571-6944</a></div><a class="btn wa" href="https://wa.me/5491165716944">Escribinos</a></div></footer>
+
+<dialog id="d" aria-label="Foto ampliada"><img id="g" alt=""><button id="a" aria-label="Foto anterior">‹</button><button id="s" aria-label="Foto siguiente">›</button><button id="x" aria-label="Cerrar">×</button></dialog>
+
+<script src="datos.js"></script>
+<script>
+{
+// Fotos, WhatsApp, precios y fechas ocupadas salen de datos.js, que se edita desde panel.html
+const D=window.DATOS||{};
+const PORTADA=D.portada||'', FOTOS=D.fotos||[], OCUPADAS=D.ocupadas||[];
+const TEL=String(D.whatsapp||'5491165716944'), SEMANA=D.precioSemana||150000, FINDE=D.precioFinde||240000;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FERIADOS=['01-01','03-24','04-02','05-01','05-25','06-20','07-09','12-08','12-25'];
+const $=i=>document.getElementById(i);
+
+if(PORTADA){const i=new Image();i.src='imagenes/'+PORTADA;i.alt='Quinta Las Moras';$('hero').querySelector('svg').replaceWith(i)}
+$('gal').innerHTML=FOTOS.length?FOTOS.map((f,n)=>`<button data-n="${n}" aria-label="Ampliar: ${esc(f.texto||'foto '+(n+1))}"><img src="imagenes/${esc(f.archivo)}" alt="${esc(f.texto||'Quinta Las Moras')}" loading="lazy"></button>`).join('')
+ :['Pileta','Parque','Fogón','Quincho','Jardín'].map(t=>`<button class="ph" disabled>${t}</button>`).join('');
+
+let n=0;const ver=k=>{n=(k+FOTOS.length)%FOTOS.length;$('g').src='imagenes/'+FOTOS[n].archivo;$('g').alt=FOTOS[n].texto||'Quinta Las Moras'};
+$('gal').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ver(+b.dataset.n);$('d').showModal()}};
+$('a').onclick=()=>ver(n-1);$('s').onclick=()=>ver(n+1);$('x').onclick=()=>$('d').close();
+$('d').onclick=e=>{if(e.target===$('g'))$('d').close()};
+$('d').onkeydown=e=>{if(e.key==='ArrowLeft')ver(n-1);if(e.key==='ArrowRight')ver(n+1)};
+
+const h=new Date(),p=x=>String(x).padStart(2,'0');$('fecha').min=`${h.getFullYear()}-${p(h.getMonth()+1)}-${p(h.getDate())}`;
+const pesos=v=>'$'+v.toLocaleString('es-AR');
+const calc=()=>{const v=$('fecha').value;if(!v)return null;const[y,m,d]=v.split('-').map(Number),f=new Date(y,m-1,d);
+ const caro=[0,6].includes(f.getDay())||FERIADOS.includes(v.slice(5));
+ return{ocupada:OCUPADAS.includes(v),total:caro?FINDE:SEMANA,txt:f.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}};
+$('ps').textContent=pesos(SEMANA);$('pf').textContent=pesos(FINDE);
+document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Hola, quiero consultar por la quinta Las Moras.'));
+const LUGAR=D.ubicacion||'Barrio San Carlos, La Plata',LQ=encodeURIComponent(LUGAR);
+$('dir').textContent=LUGAR;$('ir').href='https://www.google.com/maps/search/?api=1&query='+LQ;$('mapa').src='https://www.google.com/maps?q='+LQ+'&z=14&hl=es&output=embed';
+const nac=TEL.replace(/^549/,'');$('num').textContent=nac.length===10?(nac.startsWith('11')?nac.replace(/(..)(....)(....)/,'$1 $2-$3'):nac.replace(/(...)(...)(....)/,'$1 $2-$3')):'+'+TEL;$('num2').textContent=$('num').textContent;
+const pinta=()=>{const c=calc();if(!c)return;const g=+$('gente').value;
+ $('o').innerHTML=c.ocupada?`<b>Ese día ya está reservado</b>Probá con otra fecha.`:`<b>${pesos(c.total)}</b>El ${c.txt}. Seña para reservar: ${pesos(c.total*.3)}.${g>10?' Para más de 10 personas, el valor se consulta.':''}`;
+ $('f').querySelector('button').disabled=c.ocupada};
+$('f').oninput=pinta;
+$('f').onsubmit=e=>{e.preventDefault();const c=calc();if(!c||c.ocupada)return;
+ location.href=`https://wa.me/${TEL}?text=`+encodeURIComponent(`Hola, quiero consultar por la quinta Las Moras para el ${c.txt}. Somos ${$('gente').value} personas. ¿Está disponible?`)};
+}
+</script>
+</body></html>
