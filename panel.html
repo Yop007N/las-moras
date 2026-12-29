@@ -43,7 +43,7 @@ const mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k
 let clave='',repo='',rama='main',base='',D=null,sucio=false,ocupado=false;const nuevas=new Map();
 const u=location.hostname.match(/^(.+)\.github\.io$/i);
 if(u)repo=u[1]+'/'+(location.pathname.split('/').filter(x=>x&&!/\.html$/.test(x))[0]||u[0]);
-else{$('lr').hidden=false;$('repo').value=mem.get('moras-repo')||''}
+else $('repo').value='Yop007N/las-moras'
 
 const api=async(ruta,cuerpo,metodo)=>{let r;
  try{r=await fetch(API+repo+ruta,{method:metodo||(cuerpo?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+clave,Accept:'application/vnd.github+json'},body:cuerpo&&JSON.stringify(cuerpo)})}
