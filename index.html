@@ -139,7 +139,7 @@ $('gal').innerHTML=FOTOS.length?FOTOS.map((f,n)=>`<button data-n="${n}" aria-lab
  :['Pileta','Parque','Fogón','Quincho','Jardín'].map(t=>`<button class="ph" disabled>${t}</button>`).join('');
 
 const VIDEOS=D.videos||[];$('videos').hidden=!VIDEOS.length;
-$('vids').innerHTML=VIDEOS.map(v=>`<figure><video controls playsinline preload="metadata" src="videos/${esc(v.archivo)}#t=0.1" aria-label="${esc(v.texto||'Video de la quinta')}"></video>${v.texto?`<figcaption>${esc(v.texto)}</figcaption>`:''}</figure>`).join('');
+$('vids').innerHTML=VIDEOS.map(v=>`<figure><video controls playsinline preload="metadata" src="videos/${esc(v.archivo)}?v=2#t=0.1" aria-label="${esc(v.texto||'Video de la quinta')}"></video>${v.texto?`<figcaption>${esc(v.texto)}</figcaption>`:''}</figure>`).join('');
 $('vids').addEventListener('play',e=>document.querySelectorAll('#vids video').forEach(v=>v!==e.target&&v.pause()),true);
 
 let n=0;const ver=k=>{n=(k+FOTOS.length)%FOTOS.length;$('g').src='imagenes/'+FOTOS[n].archivo;$('g').alt=FOTOS[n].texto||'Quinta Las Moras'};
