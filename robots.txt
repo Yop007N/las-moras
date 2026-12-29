@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://las-moras.vercel.app/sitemap.xml

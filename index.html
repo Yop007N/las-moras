@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quinta Las Moras</title>
-<meta name="description" content="Casa quinta por día en Barrio San Carlos, La Plata. Parque de 1.800 m², pileta de 11 x 5 m y quincho equipado, hasta 10 personas.">
+<title>Alquiler de quinta por día con pileta en La Plata | Las Moras</title>
+<link rel="canonical" href="https://las-moras.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Alquilá una casa quinta por día en San Carlos, La Plata. Pileta de 11 x 5 m, parque de 1.800 m² y quincho con parrilla. Consultá tu fecha por WhatsApp.">
 <meta property="og:image" content="https://las-moras.vercel.app/compartir.jpg">
 <meta property="og:url" content="https://las-moras.vercel.app/">
-<meta property="og:title" content="Quinta Las Moras, La Plata">
+<meta property="og:title" content="Quinta por día con pileta en La Plata | Las Moras">
 <meta property="og:description" content="Pileta de 11 x 5 m, parque y quincho equipado. Por día, de 10 a 19 hs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Figtree:wght@400;600;700&display=swap">
@@ -100,6 +102,7 @@ footer{background:#234a5e}footer .btn,footer .btn:hover{background:#f1ebdf;color
 #hero .card p{margin:0}#hero h1{font-size:clamp(34px,3.8vw,52px)}#hero .btn{justify-self:start}
 @media(max-width:900px){#hero .card{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#hero>img,#hero>svg{height:clamp(220px,48svh,440px);object-position:50% 78%}}
+#contacto{background:#e6dece}.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;margin-top:32px}.faq h3{font:600 19px/1.35 Figtree,sans-serif;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -107,12 +110,12 @@ footer{background:#234a5e}footer .btn,footer .btn:hover{background:#f1ebdf;color
 
 <header id="hero">
 <svg viewBox="0 0 1 1" aria-hidden="true"></svg>
-<div class="card"><h1>Un día de quinta en La Plata</h1><p>Pileta gigante, parque y quincho equipado para pasarla en familia o con amigos, en Barrio San Carlos.</p><a class="btn" href="#reservar">Ver precio de mi fecha</a></div>
+<div class="card"><h1>Quinta con pileta por día en La Plata</h1><p>Alquilá la casa quinta Las Moras y pasá el día en familia o con amigos, con pileta, parque y quincho equipado en Barrio San Carlos.</p><a class="btn" href="#reservar">Ver precio de mi fecha</a></div>
 </header>
 
 <section id="datos" aria-label="Datos principales"><div class="in"><div><b>1.800 m²</b>de parque con vegetación y privacidad</div><div><b>11 x 5 m</b>de pileta</div><div><b>10 personas</b>si son más, consultanos</div><div><b>10 a 19 hs</b>uso por día, sin pernocte</div></div></section>
 
-<section id="fotos" class="band"><div class="in"><h2>Conocé el lugar</h2><div class="gal" id="gal"></div></div></section>
+<section id="fotos" class="band"><div class="in"><h2>Conocé la quinta</h2><div class="gal" id="gal"></div></div></section>
 
 <section id="videos" class="band" hidden><div class="in"><h2>Recorrela en video</h2><div id="vids"></div></div></section>
 
@@ -126,6 +129,8 @@ footer{background:#234a5e}footer .btn,footer .btn:hover{background:#f1ebdf;color
 <form id="f"><label for="fecha">¿Qué día querés venir?<input id="fecha" type="date" required></label><label for="gente">¿Cuántos son?<input id="gente" type="number" min="1" max="60" value="8" inputmode="numeric" required></label><output id="o" for="fecha gente">Elegí una fecha y te mostramos el valor y la seña.</output><button class="btn">Consultar por WhatsApp</button><small>La fecha queda reservada recién cuando te la confirmamos por WhatsApp.</small></form></div></section>
 
 <section id="ubicacion" class="band"><div class="in dos"><div><h2>Dónde queda</h2><p id="dir">Barrio San Carlos, La Plata</p><p>Pedinos la dirección exacta por WhatsApp.</p><p><a class="btn" id="ir" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Barrio+San+Carlos+La+Plata">Abrir en Google Maps</a></p></div><iframe id="mapa" title="Mapa de la zona de la quinta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+
+<section id="preguntas" class="band"><div class="in"><h2>Antes de alquilar la quinta</h2><div class="faq"><div><h3>¿Se puede alquilar la quinta por un solo día?</h3><p>Sí, se alquila por día, de 10:00 a 19:00. No se puede pasar la noche.</p></div><div><h3>¿Cuántas personas pueden ir?</h3><p>Hasta 10 personas. Si son más, consultanos por WhatsApp.</p></div><div><h3>¿Cómo se reserva?</h3><p>Elegís la fecha, nos escribís por WhatsApp y dejás una seña del 30%.</p></div><div><h3>¿Tiene parrilla?</h3><p>Sí. El quincho tiene parrilla, asador, horno de barro, cocina, heladera con freezer, mesas, sillas y vajilla.</p></div><div><h3>¿Se pueden hacer fiestas o llevar mascotas?</h3><p>No se permiten eventos masivos ni música alta, y no se aceptan mascotas.</p></div></div></div></section>
 
 <section id="contacto" class="band"><div class="in"><h2>Hablemos por WhatsApp</h2><p>Preguntanos por fechas, cantidad de personas o lo que necesites saber de la quinta.</p><a class="btn wa verde" href="https://wa.me/5491165716944"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.800-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.200 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg><span id="num2">11 6571-6944</span></a></div></section>
 
@@ -165,6 +170,8 @@ const pesos=v=>'$'+v.toLocaleString('es-AR');
 const calc=()=>{const v=$('fecha').value;if(!v)return null;const[y,m,d]=v.split('-').map(Number),f=new Date(y,m-1,d);
  const caro=[0,6].includes(f.getDay())||FERIADOS.includes(v.slice(5));
  return{ocupada:OCUPADAS.includes(v),total:caro?FINDE:SEMANA,txt:f.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}};
+// Datos del negocio para Google, con el teléfono y los precios que carga el dueño
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'Quinta Las Moras',description:document.querySelector('meta[name=description]').content,url:'https://las-moras.vercel.app/',telephone:'+'+TEL,priceRange:pesos(SEMANA)+' a '+pesos(FINDE)+' por día',currenciesAccepted:'ARS',image:FOTOS.slice(0,6).map(f=>'https://las-moras.vercel.app/imagenes/'+f.archivo),address:{'@type':'PostalAddress',streetAddress:D.ubicacion||'Barrio San Carlos',addressLocality:'La Plata',addressRegion:'Buenos Aires',addressCountry:'AR'},amenityFeature:['Pileta','Parque','Quincho','Parrilla','Horno de barro','WiFi'].map(name=>({'@type':'LocationFeatureSpecification',name,value:true}))});document.head.append(ld);
 $('ps').textContent=pesos(SEMANA);$('pf').textContent=pesos(FINDE);
 document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Hola, quiero consultar por la quinta Las Moras.'));
 const LUGAR=D.ubicacion||'Barrio San Carlos, La Plata',LQ=encodeURIComponent(LUGAR);
