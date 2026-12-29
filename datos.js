@@ -1,6 +1,6 @@
 window.DATOS = {
   "whatsapp": "5491165716944",
-  "ubicacion": "Barrio San Carlos, La Plata",
+  "ubicacion": "Calle 514 4301, San Carlos, La Plata",
   "precioSemana": 150000,
   "precioFinde": 240000,
   "ocupadas": [
