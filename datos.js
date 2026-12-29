@@ -107,12 +107,20 @@ window.DATOS = {
   ],
   "videos": [
     {
-      "archivo": "recorrido-pileta.mp4",
-      "texto": "Parque, quincho y pileta"
+      "archivo": "parque-pileta.mp4",
+      "texto": "El parque y la pileta"
     },
     {
-      "archivo": "recorrido-jardin.mp4",
-      "texto": "El jardín"
+      "archivo": "parque-quincho.mp4",
+      "texto": "El parque y el quincho"
+    },
+    {
+      "archivo": "jardin-flores.mp4",
+      "texto": "Las flores del jardín"
+    },
+    {
+      "archivo": "jardin-plantas.mp4",
+      "texto": "Un paseo por el jardín"
     }
   ]
 };

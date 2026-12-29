@@ -77,9 +77,9 @@ dialog button{position:fixed;min-width:52px;min-height:52px;border:0;border-radi
 .btn.verde{gap:12px;font-size:22px;min-height:64px;padding:14px 32px}.verde,.verde:hover{background:#25d366;color:#06280f}
 #flota{position:fixed;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px #0005}
 #flota svg{width:34px;height:34px}footer{padding-bottom:100px!important}
-#videos{background:var(--mora2);color:#fff}#vids{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}
-#vids figure{margin:0;flex:0 1 340px}#vids video{display:block;width:100%;aspect-ratio:9/16;max-height:80vh;object-fit:contain;border-radius:20px;background:#161616}#vids figcaption{margin-top:10px;font-weight:600}
-@media(max-width:560px){#vids figure{flex-basis:100%}}
+#videos{background:var(--mora2);color:#fff}#vids{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:32px}
+#vids figure{margin:0;min-width:0}#vids video{display:block;width:100%;aspect-ratio:9/16;max-height:80vh;object-fit:contain;border-radius:20px;background:#161616}#vids figcaption{margin-top:10px;font-weight:600}
+@media(max-width:860px){#vids{grid-template-columns:repeat(2,1fr);gap:20px 12px}}
 /* Estilo clásico */
 h1,h2{line-height:1.12}h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}
 #hero .card{border-radius:0!important}#datos{background:#fff;border-bottom:1px solid #dededa}#datos b{color:var(--mora)}
