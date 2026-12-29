@@ -23,8 +23,8 @@ button:disabled{opacity:.5}
 #msg{flex:0 1 460px}
 </style></head><body>
 <header><h1>Panel Las Moras</h1><a href="index.html">Ver la página</a></header>
-<main id="entrar"><section><h2>Entrar</h2><p>Pegá la clave del panel. Se pide una sola vez en este dispositivo.</p>
-<form id="fe"><label for="clave">Clave<input id="clave" type="password" autocomplete="current-password" required></label><label for="repo" id="lr" hidden>Repositorio (usuario/nombre)<input id="repo" autocapitalize="none"></label><button class="p">Entrar</button></form><p id="err" role="alert"></p></section></main>
+<main id="entrar"><section><h2>Entrar</h2><p id="ayuda">Escribí tu número de acceso.</p>
+<form id="fe"><label for="clave">Número de acceso<input id="clave" type="password" inputmode="numeric" autocomplete="current-password" required></label><label for="repo" id="lr" hidden>Repositorio (usuario/nombre)<input id="repo" autocapitalize="none"></label><button class="p">Entrar</button></form><p id="err" role="alert"></p></section></main>
 <main id="ed" hidden>
 <section><h2>Fotos</h2><p>La primera es la más grande de la galería. Tocá «Portada» en la que querés arriba de todo.</p><label class="add" for="nuevas">Agregar fotos<input id="nuevas" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="fotos"></div></section>
 <section><h2>Videos</h2><p>En formato MP4 y de hasta 25 MB. Si el tuyo pesa más, mandátelo por WhatsApp y guardalo, así queda más liviano. Los videos se publican con su sonido.</p><label class="add" for="nvid">Agregar video<input id="nvid" type="file" accept="video/mp4"></label><div id="lvid"></div></section>
@@ -32,7 +32,7 @@ button:disabled{opacity:.5}
 <section><h2>Ubicación</h2><label for="lugar">Dirección o zona que se ve en el mapa<input id="lugar" maxlength="120"></label><p>Escribila como la buscarías en Google Maps, no pegues un enlace.</p></section>
 <section><h2>Precios por día</h2><div class="fila"><label for="ps">Lunes a viernes<input id="ps" type="number" min="1" inputmode="numeric"></label><label for="pf">Sábados, domingos y feriados<input id="pf" type="number" min="1" inputmode="numeric"></label></div></section>
 <section><h2>Días ya reservados</h2><div id="dias"></div><div class="fila"><label for="dia">Fecha<input id="dia" type="date"></label><label><button id="ad" type="button">Marcar como reservado</button></label></div></section>
-<section><button id="salir">Cerrar sesión en este dispositivo</button></section>
+<section><button id="salir">Cerrar sesión</button></section>
 </main>
 <div id="barra" hidden><span id="msg" role="status">Sin cambios</span><button class="p" id="pub" disabled>Publicar cambios</button></div>
 <script src="datos.js"></script>
@@ -106,7 +106,17 @@ $('pub').onclick=async()=>{const n=numero($('tel').value),s=+$('ps').value,f=+$(
  ocupado=false;$('ed').inert=false;$('pub').disabled=!sucio};
 
 const entrar=async()=>{try{await cargar();abrir();return true}catch(e){$('err').textContent=e.message||'No se pudo entrar.';if(e.estado===401)mem.set('moras-clave',null);return false}};
-$('fe').onsubmit=async e=>{e.preventDefault();clave=$('clave').value.trim();if(!u)repo=$('repo').value.trim();$('err').textContent='Entrando';if(await entrar()){mem.set('moras-clave',clave);mem.set('moras-repo',repo);$('clave').value=''}};
+// El enlace personal trae la clave de GitHub cifrada; el número de acceso la abre. Nunca se guarda en el repositorio.
+const enlace=location.hash.match(/^#a=([\w-]{40,})$/);if(enlace){mem.set('moras-acceso',enlace[1]);mem.set('moras-clave',null)}
+const acceso=enlace?enlace[1]:mem.get('moras-acceso');
+const abrirClave=async n=>{const b=Uint8Array.from(atob(acceso.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(n),'PBKDF2',false,['deriveKey']),
+ a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},a,b.slice(28)))};
+$('fe').onsubmit=async e=>{e.preventDefault();clave=$('clave').value.trim();
+ if(!/^(github_pat_|gh[a-z]_)/.test(clave)){if(!acceso){$('err').textContent='En este dispositivo, abrí primero el panel desde tu enlace personal.';return}
+  $('err').textContent='Entrando';try{clave=await abrirClave(clave)}catch{$('err').textContent='El número de acceso no es correcto.';return}
+  if(await entrar())$('clave').value='';return}
+ if(!u)repo=$('repo').value.trim();$('err').textContent='Entrando';if(await entrar()){mem.set('moras-clave',clave);mem.set('moras-repo',repo);$('clave').value=''}};
 $('salir').onclick=()=>{mem.set('moras-clave',null);sucio=false;location.reload()};
 addEventListener('beforeunload',e=>{if(sucio)e.preventDefault()});
 clave=mem.get('moras-clave')||'';if(!u)repo=$('repo').value;if(clave&&repo)entrar();
