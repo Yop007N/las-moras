@@ -27,6 +27,7 @@ button:disabled{opacity:.5}
 <form id="fe"><label for="clave">Clave<input id="clave" type="password" autocomplete="current-password" required></label><label for="repo" id="lr" hidden>Repositorio (usuario/nombre)<input id="repo" autocapitalize="none"></label><button class="p">Entrar</button></form><p id="err" role="alert"></p></section></main>
 <main id="ed" hidden>
 <section><h2>Fotos</h2><p>La primera es la más grande de la galería. Tocá «Portada» en la que querés arriba de todo.</p><label class="add" for="nuevas">Agregar fotos<input id="nuevas" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="fotos"></div></section>
+<section><h2>Videos</h2><p>En formato MP4 y de hasta 25 MB. Si el tuyo pesa más, mandátelo por WhatsApp y guardalo, así queda más liviano. Los videos se publican con su sonido.</p><label class="add" for="nvid">Agregar video<input id="nvid" type="file" accept="video/mp4"></label><div id="lvid"></div></section>
 <section><h2>WhatsApp de contacto</h2><label for="tel">Número con código de área<input id="tel" type="tel" inputmode="tel"></label><p id="tv"></p></section>
 <section><h2>Ubicación</h2><label for="lugar">Dirección o zona que se ve en el mapa<input id="lugar" maxlength="120"></label><p>Escribila como la buscarías en Google Maps, no pegues un enlace.</p></section>
 <section><h2>Precios por día</h2><div class="fila"><label for="ps">Lunes a viernes<input id="ps" type="number" min="1" inputmode="numeric"></label><label for="pf">Sábados, domingos y feriados<input id="pf" type="number" min="1" inputmode="numeric"></label></div></section>
@@ -53,7 +54,7 @@ const texto=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')
 const b64=blob=>new Promise((ok,no)=>{const l=new FileReader();l.onload=()=>ok(l.result.split(',')[1]);l.onerror=no;l.readAsDataURL(blob)});
 
 const cargar=async()=>{rama=(await api('')).default_branch;base=(await api('/git/ref/heads/'+rama)).object.sha;
- const t=texto((await api('/contents/datos.js?ref='+base)).content);D=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));D.fotos||=[];D.ocupadas||=[]};
+ const t=texto((await api('/contents/datos.js?ref='+base)).content);D=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));D.fotos||=[];D.videos||=[];D.ocupadas||=[]};
 const cambio=()=>{sucio=true;$('pub').disabled=ocupado;$('msg').textContent='Tenés cambios sin publicar'};
 const numero=v=>{let n=v.replace(/\D/g,'').replace(/^00/,'');if(n.startsWith('549')&&n.length===13)return n;if(n.startsWith('54')&&n.length===12)return'549'+n.slice(2);n=n.replace(/^0/,'');return n.length===10?'549'+n:/^\s*\+/.test(v)&&!n.startsWith('54')&&n.length>=10&&n.length<=15?n:null};
 
@@ -69,6 +70,11 @@ const dibujar=()=>{$('fotos').replaceChildren(...D.fotos.map((f,i)=>{const c=doc
   b('Eliminar',e=>{if(!e.dataset.ok){e.dataset.ok=1;e.textContent='¿Seguro? Tocá otra vez';setTimeout(()=>{delete e.dataset.ok;e.textContent='Eliminar'},4000);return}
    D.fotos.splice(i,1);if(esP)D.portada=D.fotos[0]?.archivo||'';cambio();dibujar()},'del');
   c.append(im,d);return c}));
+ $('lvid').replaceChildren(...D.videos.map((v,i)=>{const c=document.createElement('div'),m=document.createElement('video'),d=document.createElement('div'),t=document.createElement('input'),e=document.createElement('button');
+  c.className='f';m.controls=true;m.playsInline=true;m.muted=true;m.preload='metadata';m.style.cssText='width:100%;max-height:240px;background:#000;border-radius:12px';m.src=(nuevas.has(v.archivo)?nuevas.get(v.archivo).url:'videos/'+encodeURIComponent(v.archivo))+'#t=0.1';
+  t.value=v.texto||'';t.placeholder='Descripción (opcional)';t.setAttribute('aria-label','Descripción del video '+(i+1));t.maxLength=80;t.oninput=()=>{v.texto=t.value;cambio()};
+  e.type='button';e.className='del';e.textContent='Eliminar';e.onclick=()=>{if(!e.dataset.ok){e.dataset.ok=1;e.textContent='¿Seguro? Tocá otra vez';setTimeout(()=>{delete e.dataset.ok;e.textContent='Eliminar'},4000);return}D.videos.splice(i,1);cambio();dibujar()};
+  d.append(t,e);c.append(m,d);return c}));
  $('dias').replaceChildren(...D.ocupadas.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.split('-').reverse().join('/')+'  ✕';b.setAttribute('aria-label','Liberar '+x);b.onclick=()=>{D.ocupadas=D.ocupadas.filter(y=>y!==x);cambio();dibujar()};return b}))};
 const abrir=()=>{$('entrar').hidden=true;$('ed').hidden=$('barra').hidden=false;$('tel').value='+'+D.whatsapp;$('lugar').value=D.ubicacion||'';$('ps').value=D.precioSemana;$('pf').value=D.precioFinde;verTel();dibujar()};
 
@@ -81,14 +87,18 @@ $('nuevas').onchange=async e=>{const fs=[...e.target.files];e.target.value='';co
   nuevas.set(n,{blob,url:URL.createObjectURL(blob)});D.fotos.push({archivo:n,texto:''});D.portada||=n}catch{mal.push(f.name)}}
  dibujar();if(fs.length>mal.length)cambio();if(mal.length)$('msg').textContent='No se pudo leer: '+mal.join(', ')+'. Usá fotos JPG o PNG.'};
 
+$('nvid').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.type!=='video/mp4'){$('msg').textContent='El video tiene que ser MP4.';return}if(f.size>25*1024*1024){$('msg').textContent='El video pesa '+Math.round(f.size/1048576)+' MB y el máximo es 25.';return}
+ const n='video-'+Date.now().toString(36)+'.mp4';nuevas.set(n,{blob:f,url:URL.createObjectURL(f),carpeta:'videos/'});D.videos.push({archivo:n,texto:''});cambio();dibujar()};
+
 $('pub').onclick=async()=>{const n=numero($('tel').value),s=+$('ps').value,f=+$('pf').value;
  if(!n){$('msg').textContent='Revisá el número de WhatsApp.';$('tel').focus();return}if(!(s>0&&f>0)){$('msg').textContent='Revisá los precios.';return}
  const l=$('lugar').value.trim();if(!l||/https?:|goo\.gl/i.test(l)){$('msg').textContent='Revisá la ubicación: escribí la dirección o la zona, sin enlaces.';$('lugar').focus();return}
  ocupado=true;$('pub').disabled=true;$('ed').inert=true;D.whatsapp=n;D.ubicacion=l;D.precioSemana=s;D.precioFinde=f;
- try{const usados=new Set([D.portada,...D.fotos.map(x=>x.archivo)]),tree=[];let i=0;const subir=[...nuevas].filter(([k])=>usados.has(k));
-  for(const[k,v]of subir){$('msg').textContent=`Subiendo foto ${++i} de ${subir.length}`;v.sha||=(await api('/git/blobs',{content:await b64(v.blob),encoding:'base64'})).sha;tree.push({path:'imagenes/'+k,mode:'100644',type:'blob',sha:v.sha})}
+ try{const usados=new Set([D.portada,...D.fotos.map(x=>x.archivo),...D.videos.map(x=>x.archivo)]),tree=[];let i=0;const subir=[...nuevas].filter(([k])=>usados.has(k));
+  for(const[k,v]of subir){$('msg').textContent=`Subiendo archivo ${++i} de ${subir.length}`;v.sha||=(await api('/git/blobs',{content:await b64(v.blob),encoding:'base64'})).sha;tree.push({path:(v.carpeta||'imagenes/')+k,mode:'100644',type:'blob',sha:v.sha})}
   $('msg').textContent='Publicando';const com=await api('/git/commits/'+base),todo=await api('/git/trees/'+com.tree.sha+'?recursive=1');
-  for(const x of todo.tree)if(/^imagenes\/[^/]+\.(jpe?g|png|webp)$/i.test(x.path)&&!usados.has(x.path.slice(9)))tree.push({path:x.path,mode:'100644',type:'blob',sha:null});
+  for(const x of todo.tree)if(/^(imagenes\/[^/]+\.(jpe?g|png|webp)|videos\/[^/]+\.mp4)$/i.test(x.path)&&!usados.has(x.path.split('/')[1]))tree.push({path:x.path,mode:'100644',type:'blob',sha:null});
   tree.push({path:'datos.js',mode:'100644',type:'blob',content:'window.DATOS = '+JSON.stringify(D,null,2)+';\n'});
   const t=await api('/git/trees',{base_tree:com.tree.sha,tree}),c=await api('/git/commits',{message:'Cambios desde el panel',tree:t.sha,parents:[base]});
   await api('/git/refs/heads/'+rama,{sha:c.sha,force:false},'PATCH');base=c.sha;sucio=false;$('msg').textContent='Publicado. En uno o dos minutos se ve en la página.'}

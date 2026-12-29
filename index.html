@@ -74,6 +74,9 @@ dialog button{position:fixed;min-width:52px;min-height:52px;border:0;border-radi
 .btn.verde{gap:12px;font-size:22px;min-height:64px;padding:14px 32px}.verde,.verde:hover{background:#25d366;color:#06280f}
 #flota{position:fixed;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px #0005}
 #flota svg{width:34px;height:34px}footer{padding-bottom:100px!important}
+#videos{background:var(--mora2);color:#fff}#vids{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}
+#vids figure{margin:0;flex:0 1 340px}#vids video{display:block;width:100%;aspect-ratio:9/16;max-height:80vh;object-fit:contain;border-radius:20px;background:#1c0616}#vids figcaption{margin-top:10px;font-weight:600}
+@media(max-width:560px){#vids figure{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -98,6 +101,8 @@ dialog button{position:fixed;min-width:52px;min-height:52px;border:0;border-radi
 <section id="datos" aria-label="Datos principales"><div class="in"><div><b>1.800 m²</b>de parque con vegetación y privacidad</div><div><b>11 x 5 m</b>de pileta</div><div><b>10 personas</b>si son más, consultanos</div><div><b>10 a 19 hs</b>uso por día, sin pernocte</div></div></section>
 
 <section id="fotos" class="band"><div class="in"><h2>Conocé el lugar</h2><div class="gal" id="gal"></div></div></section>
+
+<section id="videos" class="band" hidden><div class="in"><h2>Recorrela en video</h2><div id="vids"></div></div></section>
 
 <section id="pileta" class="band"><div class="in dos"><div><h2>Una pileta para nadar de verdad</h2><p>Son 11 metros de largo por 5 de ancho, rodeados de un parque verde y tranquilo.</p><p><strong>Es honda, tiene 2,60 m de profundidad.</strong> Tenelo en cuenta si vienen chicos o alguien que no nada.</p></div><div><div class="pool">2,60 m de hondo</div><div class="cota"><span>11 m de largo</span><span>5 m de ancho</span></div></div></div></section>
 
@@ -132,6 +137,10 @@ const $=i=>document.getElementById(i);
 if(PORTADA){const i=new Image();i.src='imagenes/'+PORTADA;i.alt='Quinta Las Moras';$('hero').querySelector('svg').replaceWith(i)}
 $('gal').innerHTML=FOTOS.length?FOTOS.map((f,n)=>`<button data-n="${n}" aria-label="Ampliar: ${esc(f.texto||'foto '+(n+1))}"><img src="imagenes/${esc(f.archivo)}" alt="${esc(f.texto||'Quinta Las Moras')}" loading="lazy"></button>`).join('')
  :['Pileta','Parque','Fogón','Quincho','Jardín'].map(t=>`<button class="ph" disabled>${t}</button>`).join('');
+
+const VIDEOS=D.videos||[];$('videos').hidden=!VIDEOS.length;
+$('vids').innerHTML=VIDEOS.map(v=>`<figure><video controls playsinline preload="metadata" src="videos/${esc(v.archivo)}#t=0.1" aria-label="${esc(v.texto||'Video de la quinta')}"></video>${v.texto?`<figcaption>${esc(v.texto)}</figcaption>`:''}</figure>`).join('');
+$('vids').addEventListener('play',e=>document.querySelectorAll('#vids video').forEach(v=>v!==e.target&&v.pause()),true);
 
 let n=0;const ver=k=>{n=(k+FOTOS.length)%FOTOS.length;$('g').src='imagenes/'+FOTOS[n].archivo;$('g').alt=FOTOS[n].texto||'Quinta Las Moras'};
 $('gal').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ver(+b.dataset.n);$('d').showModal()}};

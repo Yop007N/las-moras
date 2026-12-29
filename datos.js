@@ -104,5 +104,15 @@ window.DATOS = {
       "archivo": "plantas.jpg",
       "texto": "Vegetación del jardín"
     }
+  ],
+  "videos": [
+    {
+      "archivo": "recorrido-pileta.mp4",
+      "texto": "Parque, quincho y pileta"
+    },
+    {
+      "archivo": "recorrido-jardin.mp4",
+      "texto": "El jardín"
+    }
   ]
 };
